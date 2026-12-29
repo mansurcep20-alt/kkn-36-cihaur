@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi KKN Kelompok 36 Desa Cihaur | Universitas Islam KH. Ruhiat Cipasung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#eef7f4',
+                            100: '#d5ece4',
+                            600: '#166f53',
+                            700: '#125943',
+                            800: '#0d4433',
+                            900: '#072a1f',
+                            950: '#041a13',
+                        },
+                        gold: {
+                            100: '#fbf3d5',
+                            200: '#f5e6b3',
+                            300: '#ecd37d',
+                            400: '#dfb944',
+                            500: '#c79e27',
+                            600: '#a67f1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(180deg, #041a13 0%, #072a1f 50%, #041a13 100%);
+            color: #f5e6b3;
+        }
+        .hero-bg-desa {
+            background: linear-gradient(115deg, #041a13 0%, #0d4433 48%, #8f7220 85%, #c79e27 100%);
+        }
+        .logo-ring-outer {
+            background: radial-gradient(circle, rgba(223, 185, 68, 0.22) 0%, rgba(4, 26, 19, 0.45) 70%);
+            border: 1.5px solid rgba(236, 211, 125, 0.45);
+        }
+        .logo-ring-inner {
+            background: rgba(7, 42, 31, 0.75);
+            border: 1.5px solid rgba(223, 185, 68, 0.6);
+        }
+        .hero-photo-clip {
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%);
+        }
+        @media (max-width: 1023px) {
+            .hero-photo-clip {
+                clip-path: none;
+            }
+        }
+        .card-gold-green {
+            background: linear-gradient(145deg, #0d4433 0%, #072a1f 100%);
+            border: 1px solid rgba(223, 185, 68, 0.32);
+            transition: all 0.3s ease;
+        }
+        .card-gold-green:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.55);
+            border-color: #ecd37d;
+        }
+        .section-gold-tint {
+            background: linear-gradient(180deg, rgba(13, 68, 51, 0.85) 0%, rgba(7, 42, 31, 0.95) 100%);
+        }
+        .input-gold {
+            background-color: #041a13;
+            border: 1px solid rgba(223, 185, 68, 0.38);
+            color: #fbf3d5;
+        }
+        .input-gold::placeholder {
+            color: rgba(236, 211, 125, 0.5);
+        }
+        .input-gold:focus {
+            outline: none;
+            border-color: #ecd37d;
+            box-shadow: 0 0 0 2px rgba(223, 185, 68, 0.25);
+        }
+        .modal-backdrop { background: rgba(2, 12, 9, 0.88); backdrop-filter: blur(8px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Sambutan detail modal: layout lebar seperti referensi */
+        .welcome-backdrop { background: rgba(5, 10, 35, .76); backdrop-filter: blur(9px); }
+        .welcome-panel { background: linear-gradient(112deg, #647cf0 0%, #5275ed 54%, #3d63dc 100%); border: 1px solid rgba(25, 45, 170, .9); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+        .welcome-photo-frame { background: linear-gradient(145deg,#8da2ff,#263db7); border: 1px solid rgba(17,35,154,.9); box-shadow: inset 0 0 0 5px rgba(255,255,255,.12); }
+        .welcome-close { background: rgba(17,31,154,.86); }
+        .welcome-more { background: #1717a4; box-shadow: 0 8px 18px rgba(15,20,110,.25); }
+        @media(max-width: 760px) { .welcome-panel { max-height: 92vh; overflow-y: auto; } }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+    <!-- TOAST -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[200] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ============================================================ -->
+    <!-- PUBLIC PORTAL                                                 -->
+    <!-- ============================================================ -->
+    <div id="public-view">
+
+        <!-- TOP BAR (Hijau Tua Gelap & Aksen Emas - Tanpa Putih) -->
+        <div class="bg-forest-950 border-b border-gold-400/35">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap justify-between items-center gap-3">
+                <!-- Identitas Kiri -->
+                <a href="#beranda" class="flex items-center gap-2.5">
+                    <img src="LOGO UNIK.png" alt="Logo UIKHR" onerror="this.src='https://placehold.co/80x80/072a1f/dfb944?text=UIKHR'" class="logo-unik-img h-9 w-9 object-contain rounded-full border border-gold-400/60 bg-forest-900 p-0.5">
+                    <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" alt="Logo KKN 36" onerror="this.src='https://placehold.co/80x80/0d4433/f5e6b3?text=36'" class="logo-kkn-img h-9 w-9 object-contain rounded-full border border-gold-400/80">
+                    <div class="leading-tight pl-2.5 border-l border-gold-400/30">
+                        <span class="block font-extrabold text-sm sm:text-[15px] text-gold-300 uppercase tracking-tight">DESA CIHAUR • KKN 36</span>
+                        <span class="block text-[10px] text-gold-100/75 font-medium">Universitas Islam KH. Ruhiat Cipasung</span>
+                    </div>
+                </a>
+
+                <!-- Kolom Cari, Tombol Akses & Jam Real-time Kanan -->
+                <div class="flex items-center gap-2.5 ml-auto">
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="topbar-search" onkeydown="if(event.key==='Enter'){document.getElementById('news-search').value=this.value; renderArticles(); document.getElementById('berita').scrollIntoView({behavior:'smooth'});}" placeholder="Cari Artikel..." class="input-gold pl-3.5 pr-8 py-1.5 rounded-lg text-xs w-44 md:w-52">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-gold-400 absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <button onclick="openLoginModal()" title="Login Admin" class="p-2 rounded-lg border border-gold-400/40 bg-forest-800 text-gold-300 hover:bg-gold-400 hover:text-forest-950 transition-colors">
+                        <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    </button>
+                    <a href="#data-desa" title="Peta & Data Desa" class="p-2 rounded-lg border border-gold-400/40 bg-forest-800 text-gold-300 hover:bg-gold-400 hover:text-forest-950 transition-colors hidden sm:inline-flex">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </a>
+                    <div class="hidden md:flex flex-col items-end leading-tight pl-2.5 border-l border-gold-400/30 text-[11px] font-semibold text-gold-200">
+                        <span id="live-date">Selasa, 29 Desember 2026</span>
+                        <span id="live-clock" class="text-gold-400 font-bold tracking-wider">09:42:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVBAR UTAMA (Hijau & Gold) -->
+        <header class="bg-forest-900 text-gold-100 sticky top-0 z-50 shadow-lg border-b-2 border-gold-400">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-12">
+                    <nav class="hidden lg:flex items-center gap-1 text-[13px] font-semibold">
+                        <a href="#beranda" class="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-forest-950 bg-gold-400 font-bold shadow-sm">
+                            <i data-lucide="home" class="w-4 h-4"></i> Home
+                        </a>
+                        <a href="#profil" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Profil</a>
+                        <a href="#anggota" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Anggota</a>
+                        <a href="#program" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Program Kerja</a>
+                        <a href="#berita" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Berita & Kegiatan</a>
+                        <a href="#galeri" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Galeri</a>
+                        <a href="#data-desa" class="px-3.5 py-2 rounded-md hover:text-gold-300 hover:bg-forest-800 transition-colors">Peta & Data Desa</a>
+                    </nav>
+
+                    <div class="hidden lg:flex items-center">
+                        <button onclick="openLoginModal()" class="px-4 py-1.5 rounded-md bg-gradient-to-r from-gold-400 to-gold-500 text-forest-950 text-xs font-extrabold uppercase tracking-wider hover:from-gold-300 hover:to-gold-400 transition-all shadow-md">
+                            Login Admin
+                        </button>
+                    </div>
+
+                    <!-- Mobile Header Label + Toggle -->
+                    <span class="lg:hidden text-xs font-bold uppercase tracking-wider text-gold-300 flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-4 h-4"></i> Menu Portal
+                    </span>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-lg text-gold-300 hover:bg-forest-800" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-forest-950 border-t border-gold-400/30 px-6 py-4 space-y-2.5 text-sm font-semibold text-gold-200 shadow-lg">
+                <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5 text-gold-400">Home</a>
+                <a href="#profil" onclick="toggleMobileMenu()" class="block py-1.5">Profil</a>
+                <a href="#anggota" onclick="toggleMobileMenu()" class="block py-1.5">Anggota</a>
+                <a href="#program" onclick="toggleMobileMenu()" class="block py-1.5">Program Kerja</a>
+                <a href="#berita" onclick="toggleMobileMenu()" class="block py-1.5">Berita & Kegiatan</a>
+                <a href="#galeri" onclick="toggleMobileMenu()" class="block py-1.5">Galeri</a>
+                <a href="#data-desa" onclick="toggleMobileMenu()" class="block py-1.5">Peta & Data Desa</a>
+                <button onclick="toggleMobileMenu(); openLoginModal()" class="w-full mt-2 py-2.5 rounded-lg bg-gold-400 text-forest-950 text-xs font-extrabold uppercase tracking-wider">Login Admin</button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION (Hijau & Gold Elegan) -->
+        <section id="beranda" class="hero-bg-desa relative text-gold-100 overflow-hidden border-b border-gold-400/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                    <!-- Kolom Kiri: Logo Lingkaran Konsentris + Judul + 3 Tombol -->
+                    <div class="lg:col-span-5 flex flex-col items-center text-center relative z-10">
+                        <div class="logo-ring-outer w-44 h-44 sm:w-48 sm:h-48 rounded-full flex items-center justify-center mb-5 shadow-2xl">
+                            <div class="logo-ring-inner w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center p-2.5">
+                                <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" alt="Logo KKN 36 Desa Cihaur" onerror="this.src='https://placehold.co/240x240/072a1f/dfb944?text=KKN+36'" class="logo-kkn-img w-full h-full object-contain rounded-full drop-shadow-lg">
+                            </div>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gold-200 drop-shadow-sm">
+                            DESA CIHAUR
+                        </h1>
+                        <p class="text-sm sm:text-[15px] font-bold text-gold-400 mt-1">
+                            KKN Kelompok 36 • Universitas Islam KH. Ruhiat Cipasung
+                        </p>
+                        <p class="text-xs sm:text-sm text-gold-100/85 mt-1 leading-relaxed">
+                            Kecamatan Manonjaya, Kabupaten Tasikmalaya<br>
+                            Provinsi Jawa Barat
+                        </p>
+
+                        <!-- 3 Tombol Aksi Hijau & Emas -->
+                        <div class="flex flex-wrap justify-center gap-2.5 mt-6">
+                            <a href="#profil" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-forest-950/70 hover:bg-gold-400 hover:text-forest-950 border border-gold-400/50 text-gold-200 text-xs font-semibold transition-all backdrop-blur-sm">
+                                <i data-lucide="info" class="w-3.5 h-3.5"></i> Profil
+                            </a>
+                            <a href="#program" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-forest-950/70 hover:bg-gold-400 hover:text-forest-950 border border-gold-400/50 text-gold-200 text-xs font-semibold transition-all backdrop-blur-sm">
+                                <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Program Kerja
+                            </a>
+                            <a href="#galeri" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-forest-950/70 hover:bg-gold-400 hover:text-forest-950 border border-gold-400/50 text-gold-200 text-xs font-semibold transition-all backdrop-blur-sm">
+                                <i data-lucide="image" class="w-3.5 h-3.5"></i> Dokumentasi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Foto Utama dengan Potongan Diagonal / Chevron -->
+                    <div class="lg:col-span-7 relative">
+                        <div class="hidden lg:flex flex-col gap-3 absolute -left-5 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
+                            <div class="w-12 h-12 border-2 border-gold-300/70 bg-forest-900/60 rotate-45 rounded-sm backdrop-blur-sm"></div>
+                            <div class="w-12 h-12 border-2 border-gold-300/70 bg-forest-900/60 rotate-45 rounded-sm backdrop-blur-sm"></div>
+                        </div>
+                        <div class="hero-photo-clip rounded-2xl overflow-hidden shadow-2xl border-2 border-gold-400/80 bg-forest-950 aspect-[16/9]">
+                            <img src="https://placehold.co/1200x675/072a1f/f5e6b3?text=Foto+Bersama+KKN+36+%26+Perangkat+Desa+Cihaur" alt="Gedung & Pengabdian Desa Cihaur" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Baris Statistik di Bawah Hero -->
+            <div class="bg-forest-950/85 border-t border-gold-400/35 backdrop-blur-sm">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <p class="text-2xl font-extrabold text-gold-400" id="hero-stat-members">0</p>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-100/80 font-medium">Anggota Aktif</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-gold-400" id="hero-stat-programs">0</p>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-100/80 font-medium">Program Kerja</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-gold-400" id="hero-stat-articles">0</p>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-100/80 font-medium">Publikasi Berita</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-gold-400" id="hero-stat-galleries">0</p>
+                        <p class="text-[11px] uppercase tracking-wider text-gold-100/80 font-medium">Dokumentasi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFIL KKN -->
+        <section id="profil" class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <div class="card-gold-green p-8 rounded-2xl shadow-xl text-center">
+                        <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" alt="Logo Resmi KKN Kelompok 36 Desa Cihaur" onerror="this.src='https://placehold.co/400x400/072a1f/f5e6b3?text=Logo+KKN+36+Cihaur'" class="logo-kkn-img w-64 h-64 mx-auto object-contain rounded-full border-2 border-gold-400/60 p-2 bg-forest-950/60 mb-4">
+                        <p class="font-bold text-gold-300 text-lg">Logo Resmi KKN Kelompok 36</p>
+                        <p class="text-xs text-gold-100/70 mt-1">Desa Cihaur • Kec. Manonjaya • Kab. Tasikmalaya</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Profil Pengabdian</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gold-200 mb-5">Tentang KKN Kelompok 36 Desa Cihaur</h2>
+                    <p class="text-gold-100/85 leading-relaxed mb-6">
+                        KKN Kelompok 36 merupakan tim pengabdian mahasiswa lintas program studi dari <strong class="text-gold-300">Universitas Islam KH. Ruhiat Cipasung</strong> yang ditempatkan di Desa Cihaur, Kecamatan Manonjaya, Kabupaten Tasikmalaya, Jawa Barat. Kami berkomitmen menghadirkan program berbasis ilmu, aksi nyata, dan kebermanfaatan berkelanjutan.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="card-gold-green p-5 rounded-xl">
+                            <h3 class="font-bold text-gold-300 mb-1.5 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-gold-400"></i> Visi</h3>
+                            <p class="text-sm text-gold-100/80">Mewujudkan pengabdian masyarakat berbasis keilmuan Islam yang moderat, inovatif, dan berdampak bagi kemandirian Desa Cihaur.</p>
+                        </div>
+                        <div class="card-gold-green p-5 rounded-xl">
+                            <h3 class="font-bold text-gold-300 mb-1.5 flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-gold-400"></i> Misi</h3>
+                            <p class="text-sm text-gold-100/80">Mengoptimalkan literasi pendidikan, keagamaan, UMKM lokal, kesehatan, lingkungan, serta digitalisasi desa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAMBUTAN -->
+        <section class="py-20 section-gold-tint border-y border-gold-400/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Kata Sambutan</span>
+                    <h2 class="text-3xl font-extrabold text-gold-200">Pimpinan & Pembina</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card-gold-green rounded-2xl overflow-hidden">
+                        <div class="h-56 bg-forest-950 relative border-b border-gold-400/30">
+                            <img id="sambutan-kades-img" src="https://placehold.co/500x400/072a1f/f5e6b3?text=Foto+Kepala+Desa" alt="Kepala Desa" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950 p-4">
+                                <p class="text-gold-400 text-[10px] font-bold uppercase tracking-widest">Kepala Desa Cihaur</p>
+                                <p class="text-gold-100 font-bold text-base" id="sambutan-kades-name">Nama Kepala Desa</p>
+                            </div>
+                        </div>
+                        <div class="p-5 text-sm text-gold-100/80 italic leading-relaxed">
+                            “Kami menyambut hangat kehadiran mahasiswa KKN Kelompok 36 UIKHR Cipasung. Semoga kolaborasi ini membawa manfaat bagi warga Desa Cihaur.”
+                            <button onclick="openSambutan('kades')" class="welcome-more mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white hover:bg-blue-950 transition">Baca Sambutan <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-gold-green rounded-2xl overflow-hidden">
+                        <div class="h-56 bg-forest-950 relative border-b border-gold-400/30">
+                            <img id="sambutan-dpl-img" src="https://placehold.co/500x400/041a13/f5e6b3?text=Foto+DPL" alt="DPL" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950 p-4">
+                                <p class="text-gold-400 text-[10px] font-bold uppercase tracking-widest">Dosen Pembimbing Lapangan</p>
+                                <p class="text-gold-100 font-bold text-base" id="sambutan-dpl-name">Nama DPL</p>
+                            </div>
+                        </div>
+                        <div class="p-5 text-sm text-gold-100/80 italic leading-relaxed">
+                            “KKN adalah ruang aktualisasi ilmu dan akhlak. Teruslah menjaga adab, mendengarkan warga, dan menghadirkan program yang tepat guna.”
+                            <button onclick="openSambutan('dpl')" class="welcome-more mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white hover:bg-blue-950 transition">Baca Sambutan <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-gold-green rounded-2xl overflow-hidden">
+                        <div class="h-56 bg-forest-950 relative border-b border-gold-400/30">
+                            <img id="sambutan-ketua-img" src="https://placehold.co/500x400/0d4433/f5e6b3?text=Foto+Ketua+Kelompok" alt="Ketua Kelompok" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950 p-4">
+                                <p class="text-gold-400 text-[10px] font-bold uppercase tracking-widest">Ketua Kelompok 36</p>
+                                <p class="text-gold-100 font-bold text-base" id="sambutan-ketua-name">Nama Ketua Kelompok</p>
+                            </div>
+                        </div>
+                        <div class="p-5 text-sm text-gold-100/80 italic leading-relaxed">
+                            “Melalui portal ini, seluruh dokumentasi dan progres program kerja kami sajikan secara transparan bagi masyarakat dan universitas.”
+                            <button onclick="openSambutan('ketua')" class="welcome-more mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white hover:bg-blue-950 transition">Baca Sambutan <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAM KERJA -->
+        <section id="program" class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-2">Pilar Pengabdian</span>
+                    <h2 class="text-3xl font-extrabold text-gold-200">Program Kerja</h2>
+                </div>
+                <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1 max-w-full" id="program-filters"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="program-grid"></div>
+        </section>
+
+        <!-- BERITA -->
+        <section id="berita" class="py-20 section-gold-tint border-y border-gold-400/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-2">Warta & Publikasi</span>
+                        <h2 class="text-3xl font-extrabold text-gold-200">Berita & Kegiatan Terbaru</h2>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-gold-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="news-search" oninput="renderArticles()" placeholder="Cari berita..." class="input-gold w-full pl-10 pr-4 py-2.5 rounded-lg text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="article-grid"></div>
+            </div>
+        </section>
+
+        <!-- GALERI -->
+        <section id="galeri" class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-2">Dokumentasi</span>
+                <h2 class="text-3xl font-extrabold text-gold-200">Galeri Kegiatan</h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="gallery-filters"></div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid"></div>
+        </section>
+
+        <!-- PROFIL DESA & PETA -->
+        <section id="data-desa" class="py-20 section-gold-tint border-y border-gold-400/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Wilayah Pengabdian</span>
+                        <h2 class="text-3xl font-extrabold text-gold-200 mt-2 mb-5">Profil Desa Cihaur</h2>
+                        <div class="space-y-4 text-sm text-gold-100/85 leading-relaxed card-gold-green p-6 rounded-2xl" id="village-profile-content"></div>
+                    </div>
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden border-2 border-gold-400/50 h-[360px] shadow-2xl">
+                            <iframe title="Peta Desa Cihaur" src="https://maps.google.com/maps?q=Desa+Cihaur,+Manonjaya,+Tasikmalaya&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANGGOTA -->
+        <section id="anggota" class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-2">Tim Pengabdian</span>
+                <h2 class="text-3xl font-extrabold text-gold-200">Anggota Kelompok 36</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="member-grid"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-forest-950 text-gold-200 pt-14 pb-8 border-t-2 border-gold-400/60">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="LOGO UNIK.png" alt="UIKHR" onerror="this.src='https://placehold.co/60x60/072a1f/dfb944?text=UIKHR'" class="logo-unik-img w-10 h-10 object-contain bg-forest-900 rounded-full p-0.5 border border-gold-400/60">
+                    <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" alt="KKN 36" onerror="this.src='https://placehold.co/60x60/0d4433/f5e6b3?text=36'" class="logo-kkn-img w-10 h-10 object-contain rounded-full border border-gold-400">
+                    <div>
+                        <p class="font-bold text-gold-300 text-sm">KKN Kelompok 36 Desa Cihaur</p>
+                        <p class="text-xs text-gold-100/70">Universitas Islam KH. Ruhiat Cipasung</p>
+                    </div>
+                </div>
+                <p class="text-xs text-gold-100/60">&copy; 2026 KKN Kelompok 36 Desa Cihaur. Hak Cipta Dilindungi.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- LOGIN MODAL (Hijau & Gold) -->
+    <div id="login-modal" class="hidden fixed inset-0 z-[150] modal-backdrop flex items-center justify-center p-4">
+        <div class="card-gold-green rounded-2xl shadow-2xl max-w-md w-full p-8 relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-gold-300 hover:text-gold-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <div class="text-center mb-6">
+                <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" alt="Logo KKN 36" onerror="this.src='https://placehold.co/80x80/072a1f/dfb944?text=36'" class="logo-kkn-img w-16 h-16 mx-auto object-contain rounded-full border-2 border-gold-400 mb-3">
+                <h3 class="text-2xl font-extrabold text-gold-300">Login Admin</h3>
+                <p class="text-xs text-gold-100/70">Demo: admin@kkn36cihaur.id / admin36</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <input type="email" id="login-email" value="admin@kkn36cihaur.id" required class="input-gold w-full px-4 py-2.5 rounded-lg text-sm">
+                <input type="password" id="login-password" value="admin36" required class="input-gold w-full px-4 py-2.5 rounded-lg text-sm">
+                <button type="submit" class="w-full py-3 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 text-forest-950 font-extrabold text-sm hover:from-gold-300 hover:to-gold-400">Masuk Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-[160] modal-backdrop flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" class="w-full max-h-[75vh] object-contain rounded-xl bg-forest-950 border-2 border-gold-400/60">
+            <p id="lightbox-caption" class="text-gold-300 text-center font-bold mt-3"></p>
+        </div>
+    </div>
+
+
+    <!-- MODAL DETAIL KATA SAMBUTAN -->
+    <div id="sambutan-modal" class="hidden fixed inset-0 z-[180] welcome-backdrop flex items-center justify-center p-3 sm:p-6" onclick="closeSambutan()">
+        <div class="welcome-panel relative w-full max-w-6xl min-h-[430px] rounded-2xl sm:rounded-[22px] overflow-hidden text-slate-950" onclick="event.stopPropagation()">
+            <button onclick="closeSambutan()" aria-label="Tutup" class="welcome-close absolute top-3 right-3 z-20 rounded-full p-2 text-white hover:bg-blue-950"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <div class="grid md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_300px] min-h-[430px]">
+                <div class="relative p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                    <div class="absolute right-7 top-0 text-[100px] leading-none font-serif text-blue-900/10">“</div>
+                    <p id="sambutan-modal-role" class="relative z-10 text-sm sm:text-base font-extrabold text-blue-950 mb-2">Kata Sambutan</p>
+                    <h2 id="sambutan-modal-name" class="relative z-10 text-2xl sm:text-3xl font-black font-serif text-slate-950 mb-5">Nama</h2>
+                    <p id="sambutan-modal-text" class="relative z-10 text-[15px] sm:text-base leading-8 text-slate-900">Isi sambutan.</p>
+                    <div class="relative z-10 mt-7">
+                        <button onclick="closeSambutan()" class="welcome-more inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white">Tutup <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                    </div>
+                    <p class="relative z-10 mt-5 text-xs text-blue-950/80">Portal Resmi KKN Kelompok 36 • Desa Cihaur</p>
+                </div>
+                <div class="p-4 sm:p-5 md:pl-0 flex flex-col justify-center">
+                    <div class="welcome-photo-frame rounded-2xl p-2 h-[300px] sm:h-[360px] md:h-[390px]">
+                        <img id="sambutan-modal-photo" src="" alt="Foto pemberi sambutan" class="w-full h-full object-cover rounded-xl bg-slate-100">
+                    </div>
+                    <div class="mt-3 rounded-xl border border-blue-900/50 bg-white/85 px-3 py-3 shadow-lg">
+                        <p id="sambutan-modal-caption" class="font-extrabold text-sm text-slate-900">Nama</p>
+                        <p id="sambutan-modal-caption-role" class="text-xs text-slate-700 mt-0.5">Jabatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN VIEW (Hijau & Gold) -->
+    <div id="admin-view" class="hidden min-h-screen bg-forest-950 text-gold-100 flex flex-col md:flex-row">
+        <aside class="w-full md:w-64 bg-forest-900 border-r border-gold-400/30 p-5 flex flex-col">
+            <div class="flex items-center gap-3 pb-5 border-b border-gold-400/30">
+                <img src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" onerror="this.src='https://placehold.co/60x60/0d4433/f5e6b3?text=36'" class="logo-kkn-img w-9 h-9 rounded-full object-contain border border-gold-400">
+                <p class="font-bold text-sm text-gold-300">Admin KKN 36</p>
+            </div>
+            <nav class="space-y-1 mt-5 flex-1 text-sm">
+                <button onclick="switchAdminTab('overview')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg bg-gold-400 text-forest-950 font-bold" data-tab="overview">Dashboard</button>
+                <button onclick="switchAdminTab('programs')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="programs">Program Kerja</button>
+                <button onclick="switchAdminTab('articles')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="articles">Berita</button>
+                <button onclick="switchAdminTab('galleries')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="galleries">Galeri</button>
+                <button onclick="switchAdminTab('members')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="members">Anggota</button>
+                <button onclick="switchAdminTab('sambutan')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="sambutan">Foto Sambutan</button>
+                <button onclick="switchAdminTab('village')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="village">Profil Desa</button>
+                <button onclick="switchAdminTab('logo')" class="admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800" data-tab="logo">Upload Logo</button>
+            </nav>
+            <button onclick="logoutAdmin()" class="mt-4 py-2.5 rounded-lg bg-gold-400/20 border border-gold-400/50 text-gold-300 hover:bg-gold-400 hover:text-forest-950 text-xs font-bold uppercase transition-colors">Kembali ke Portal</button>
+        </aside>
+        <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+            <div id="admin-tab-overview" class="admin-tab space-y-6">
+                <h2 class="text-2xl font-extrabold text-gold-300">Statistik Portal</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-stats-cards"></div>
+                <div class="card-gold-green p-6 rounded-xl h-72"><canvas id="adminChart"></canvas></div>
+            </div>
+            <div id="admin-tab-programs" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Kelola Program Kerja</h2>
+                <form onsubmit="addProgram(event)" class="card-gold-green p-5 rounded-xl grid md:grid-cols-2 gap-3">
+                    <input type="text" id="prog-title" placeholder="Judul Program" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <select id="prog-cat" class="input-gold px-3 py-2 rounded-lg text-sm"><option>Pendidikan</option><option>Keagamaan</option><option>Sosial dan Kemasyarakatan</option><option>Ekonomi Kreatif</option><option>Kesehatan</option><option>Lingkungan</option><option>Teknologi dan Digitalisasi</option></select>
+                    <select id="prog-status" class="input-gold px-3 py-2 rounded-lg text-sm"><option>Rencana</option><option>Berjalan</option><option>Selesai</option></select>
+                    <input type="text" id="prog-desc" placeholder="Deskripsi" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <button type="submit" class="md:col-span-2 py-2 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">+ Tambah</button>
+                </form>
+                <div id="admin-programs-list" class="space-y-2"></div>
+            </div>
+            <div id="admin-tab-articles" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Kelola Berita</h2>
+                <form onsubmit="addArticle(event)" class="card-gold-green p-5 rounded-xl grid md:grid-cols-2 gap-3">
+                    <input type="text" id="art-title" placeholder="Judul Berita" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="text" id="art-cat" placeholder="Kategori" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="text" id="art-img" placeholder="URL Gambar (opsional)" class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="date" id="art-date" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <textarea id="art-summary" placeholder="Ringkasan" required class="input-gold md:col-span-2 px-3 py-2 rounded-lg text-sm"></textarea>
+                    <button type="submit" class="md:col-span-2 py-2 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">+ Publikasikan</button>
+                </form>
+                <div id="admin-articles-list" class="space-y-2"></div>
+            </div>
+            <div id="admin-tab-galleries" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Kelola Galeri</h2>
+                <form onsubmit="addGallery(event)" class="card-gold-green p-5 rounded-xl grid md:grid-cols-3 gap-3">
+                    <input type="text" id="gal-title" placeholder="Keterangan Foto" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <select id="gal-cat" class="input-gold px-3 py-2 rounded-lg text-sm"><option>Kegiatan harian</option><option>Program kerja</option><option>Keagamaan</option><option>Pendidikan</option><option>Sosial masyarakat</option><option>Dokumentasi penutupan</option></select>
+                    <input type="text" id="gal-img" placeholder="URL Foto (opsional)" class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <button type="submit" class="md:col-span-3 py-2 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">+ Tambah Foto</button>
+                </form>
+                <div id="admin-galleries-list" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+            </div>
+            <div id="admin-tab-members" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Kelola Anggota</h2>
+                <form onsubmit="addMember(event)" class="card-gold-green p-5 rounded-xl grid md:grid-cols-2 gap-3">
+                    <input type="text" id="mem-name" placeholder="Nama" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="text" id="mem-role" placeholder="Jabatan" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="text" id="mem-prodi" placeholder="Prodi" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <input type="text" id="mem-bio" placeholder="Deskripsi" required class="input-gold px-3 py-2 rounded-lg text-sm">
+                    <div class="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                        <label class="text-xs font-bold text-gold-300">Upload Foto Anggota:</label>
+                        <input type="file" id="mem-photo-file" accept="image/*" onchange="handleMemberPhotoPreview(event)" class="input-gold text-xs p-2 rounded-lg cursor-pointer flex-1 w-full">
+                        <img id="mem-photo-preview" src="" alt="" class="hidden w-12 h-12 rounded-full object-cover border border-gold-400">
+                    </div>
+                    <button type="submit" class="md:col-span-2 py-2 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">+ Tambah Anggota</button>
+                </form>
+                <div id="admin-members-list" class="space-y-2"></div>
+            </div>
+            <div id="admin-tab-sambutan" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Upload Foto Sambutan (Kepala Desa, DPL & Ketua)</h2>
+                <p class="text-xs text-gold-100/75">Unggah foto dan perbarui nama Kepala Desa, Dosen Pembimbing Lapangan (DPL), serta Ketua Kelompok 36.</p>
+                <form onsubmit="saveSambutan(event)" class="grid md:grid-cols-3 gap-5">
+                    <div class="card-gold-green p-5 rounded-xl space-y-3 text-center">
+                        <h3 class="font-bold text-gold-300">Kepala Desa Cihaur</h3>
+                        <img id="adm-kades-preview" src="https://placehold.co/500x400/072a1f/f5e6b3?text=Foto+Kepala+Desa" class="w-full h-36 object-cover rounded-lg border border-gold-400/50">
+                        <input type="text" id="adm-kades-name" placeholder="Nama Kepala Desa" class="input-gold w-full px-3 py-2 rounded-lg text-sm">
+                        <input type="file" accept="image/*" onchange="handleSambutanUpload(event, 'kades')" class="input-gold w-full text-xs p-2 rounded-lg cursor-pointer">
+                    </div>
+                    <div class="card-gold-green p-5 rounded-xl space-y-3 text-center">
+                        <h3 class="font-bold text-gold-300">Dosen Pembimbing (DPL)</h3>
+                        <img id="adm-dpl-preview" src="https://placehold.co/500x400/041a13/f5e6b3?text=Foto+DPL" class="w-full h-36 object-cover rounded-lg border border-gold-400/50">
+                        <input type="text" id="adm-dpl-name" placeholder="Nama DPL" class="input-gold w-full px-3 py-2 rounded-lg text-sm">
+                        <input type="file" accept="image/*" onchange="handleSambutanUpload(event, 'dpl')" class="input-gold w-full text-xs p-2 rounded-lg cursor-pointer">
+                    </div>
+                    <div class="card-gold-green p-5 rounded-xl space-y-3 text-center">
+                        <h3 class="font-bold text-gold-300">Ketua Kelompok 36</h3>
+                        <img id="adm-ketua-preview" src="https://placehold.co/500x400/0d4433/f5e6b3?text=Foto+Ketua+Kelompok" class="w-full h-36 object-cover rounded-lg border border-gold-400/50">
+                        <input type="text" id="adm-ketua-name" placeholder="Nama Ketua Kelompok" class="input-gold w-full px-3 py-2 rounded-lg text-sm">
+                        <input type="file" accept="image/*" onchange="handleSambutanUpload(event, 'ketua')" class="input-gold w-full text-xs p-2 rounded-lg cursor-pointer">
+                    </div>
+                    <button type="submit" class="md:col-span-3 py-2.5 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">Simpan Nama & Foto Sambutan</button>
+                </form>
+            </div>
+            <div id="admin-tab-village" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Edit Profil Desa Cihaur</h2>
+                <form onsubmit="saveVillageProfile(event)" class="card-gold-green p-5 rounded-xl space-y-3">
+                    <textarea id="vil-sejarah" rows="3" class="input-gold w-full px-3 py-2 rounded-lg text-sm" placeholder="Sejarah Desa"></textarea>
+                    <textarea id="vil-potensi" rows="3" class="input-gold w-full px-3 py-2 rounded-lg text-sm" placeholder="Potensi & Geografis"></textarea>
+                    <textarea id="vil-fasilitas" rows="3" class="input-gold w-full px-3 py-2 rounded-lg text-sm" placeholder="Pendidikan & Keagamaan"></textarea>
+                    <button type="submit" class="px-5 py-2 bg-gold-400 text-forest-950 rounded-lg text-sm font-extrabold">Simpan</button>
+                </form>
+            </div>
+            <div id="admin-tab-logo" class="admin-tab hidden space-y-4">
+                <h2 class="text-2xl font-extrabold text-gold-300">Upload Logo Resmi</h2>
+                <p class="text-xs text-gold-100/75">Unggah file gambar dari komputer/HP Anda. Logo akan otomatis terpasang di seluruh bagian website dan tersimpan di browser.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card-gold-green p-6 rounded-xl text-center space-y-4">
+                        <h3 class="font-bold text-gold-300">Logo KKN Kelompok 36</h3>
+                        <img id="preview-logo-kkn" src="WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg" onerror="this.src='https://placehold.co/160x160/072a1f/dfb944?text=KKN+36'" class="logo-kkn-img w-32 h-32 mx-auto object-contain rounded-full border-2 border-gold-400 bg-forest-950 p-1">
+                        <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'logoKkn')" class="input-gold w-full text-xs p-2 rounded-lg cursor-pointer">
+                        <button type="button" onclick="resetLogo('logoKkn')" class="text-xs text-gold-400 hover:underline">Reset ke Default</button>
+                    </div>
+                    <div class="card-gold-green p-6 rounded-xl text-center space-y-4">
+                        <h3 class="font-bold text-gold-300">Logo Universitas (UIKHR)</h3>
+                        <img id="preview-logo-unik" src="LOGO UNIK.png" onerror="this.src='https://placehold.co/160x160/072a1f/dfb944?text=UIKHR'" class="logo-unik-img w-32 h-32 mx-auto object-contain rounded-full border-2 border-gold-400 bg-forest-950 p-1">
+                        <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'logoUnik')" class="input-gold w-full text-xs p-2 rounded-lg cursor-pointer">
+                        <button type="button" onclick="resetLogo('logoUnik')" class="text-xs text-gold-400 hover:underline">Reset ke Default</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const DEFAULT_DATA = {
+            programs: [
+                { id: 1, title: "Bimbingan Belajar & Literasi Anak", category: "Pendidikan", status: "Berjalan", desc: "Pendampingan belajar membaca, berhitung, dan penguatan karakter bagi siswa SD di Desa Cihaur." },
+                { id: 2, title: "Pengajian Rutin & Tahsin Al-Qur'an", category: "Keagamaan", status: "Berjalan", desc: "Kolaborasi bersama DKM dan tokoh agama setempat dalam pembinaan keagamaan warga." },
+                { id: 3, title: "Digitalisasi Promosi UMKM Lokal", category: "Teknologi dan Digitalisasi", status: "Rencana", desc: "Pendampingan pembuatan katalog digital dan pemasaran online produk unggulan warga." }
+            ],
+            articles: [
+                { id: 1, title: "Pelepasan dan Penerimaan KKN Kelompok 36 di Desa Cihaur", category: "Kegiatan", date: "2026-07-10", img: "https://placehold.co/600x400/072a1f/f5e6b3?text=Penerimaan+KKN+36", summary: "Silaturahmi awal mahasiswa KKN Kelompok 36 UIKHR Cipasung bersama perangkat Desa Cihaur." },
+                { id: 2, title: "Koordinasi Program Pendidikan dan Keagamaan", category: "Pendidikan", date: "2026-07-12", img: "https://placehold.co/600x400/0d4433/f5e6b3?text=Koordinasi+Program", summary: "Pemetaan kebutuhan warga di bidang literasi, madrasah diniyah, dan sosial masyarakat." }
+            ],
+            galleries: [
+                { id: 1, title: "Silaturahmi Balai Desa", category: "Kegiatan harian", img: "https://placehold.co/500x500/072a1f/f5e6b3?text=Balai+Desa+Cihaur" },
+                { id: 2, title: "Rapat Program Kerja", category: "Program kerja", img: "https://placehold.co/500x500/041a13/f5e6b3?text=Rapat+Proker" },
+                { id: 3, title: "Pengajian Bersama", category: "Keagamaan", img: "https://placehold.co/500x500/0d4433/f5e6b3?text=Keagamaan" },
+                { id: 4, title: "Kelas Literasi Anak", category: "Pendidikan", img: "https://placehold.co/500x500/166f53/f5e6b3?text=Pendidikan" }
+            ],
+            members: [
+                { id: 1, name: "Nama Ketua", role: "Ketua Kelompok", prodi: "Program Studi", bio: "Mengkoordinasi seluruh program kerja KKN.", photo: "" },
+                { id: 2, name: "Nama Sekretaris", role: "Sekretaris", prodi: "Program Studi", bio: "Mengelola administrasi dan laporan.", photo: "" },
+                { id: 3, name: "Nama Bendahara", role: "Bendahara", prodi: "Program Studi", bio: "Mengatur anggaran dan keuangan.", photo: "" },
+                { id: 4, name: "Nama Humas", role: "Humas & PDD", prodi: "Program Studi", bio: "Publikasi, dokumentasi, dan media sosial.", photo: "" }
+            ],
+            sambutan: {
+                kadesName: "Nama Kepala Desa",
+                kadesPhoto: "https://placehold.co/500x400/072a1f/f5e6b3?text=Foto+Kepala+Desa",
+                dplName: "Nama DPL",
+                dplPhoto: "https://placehold.co/500x400/041a13/f5e6b3?text=Foto+DPL",
+                ketuaName: "Nama Ketua Kelompok",
+                ketuaPhoto: "https://placehold.co/500x400/0d4433/f5e6b3?text=Foto+Ketua+Kelompok"
+            },
+            village: {
+                sejarah: "Data sejarah Desa Cihaur dapat diperbarui melalui menu Profil Desa di Panel Admin.",
+                potensi: "Kondisi geografis dan potensi ekonomi Desa Cihaur dapat diisi sesuai data resmi desa.",
+                fasilitas: "Data sarana pendidikan dan keagamaan dikelola dinamis oleh administrator."
+            }
+        };
+
+        let store = JSON.parse(localStorage.getItem('kkn36_cihaur_db')) || DEFAULT_DATA;
+        if (!store.sambutan) store.sambutan = DEFAULT_DATA.sambutan;
+        let currentProgFilter = 'Semua';
+        let currentGalFilter = 'Semua';
+        let pendingMemberPhoto = '';
+        let adminChart = null;
+
+        function saveStore() { localStorage.setItem('kkn36_cihaur_db', JSON.stringify(store)); renderAllPublic(); renderAllAdmin(); }
+        function applyLogos() {
+            const kknLogo = localStorage.getItem('kkn36_logo_kkn');
+            const unikLogo = localStorage.getItem('kkn36_logo_unik');
+            if (kknLogo) {
+                document.querySelectorAll('.logo-kkn-img').forEach(img => { img.src = kknLogo; });
+            }
+            if (unikLogo) {
+                document.querySelectorAll('.logo-unik-img').forEach(img => { img.src = unikLogo; });
+            }
+        }
+        function handleLogoUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const key = type === 'logoKkn' ? 'kkn36_logo_kkn' : 'kkn36_logo_unik';
+                try {
+                    localStorage.setItem(key, e.target.result);
+                    applyLogos();
+                    showToast('Logo berhasil diperbarui!');
+                } catch (err) {
+                    showToast('Ukuran file terlalu besar. Gunakan gambar di bawah 2MB.');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+        function resetLogo(type) {
+            const key = type === 'logoKkn' ? 'kkn36_logo_kkn' : 'kkn36_logo_unik';
+            const fallback = type === 'logoKkn' ? 'WhatsApp Image 2026-12-23 at 22.03.54_2.jpeg' : 'LOGO UNIK.png';
+            const cls = type === 'logoKkn' ? '.logo-kkn-img' : '.logo-unik-img';
+            localStorage.removeItem(key);
+            document.querySelectorAll(cls).forEach(img => { img.src = fallback; });
+            showToast('Logo dikembalikan ke default');
+        }
+        function handleMemberPhotoPreview(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pendingMemberPhoto = e.target.result;
+                const prev = document.getElementById('mem-photo-preview');
+                prev.src = pendingMemberPhoto;
+                prev.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+        function handleSambutanUpload(event, role) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (role === 'kades') {
+                    store.sambutan.kadesPhoto = e.target.result;
+                    document.getElementById('adm-kades-preview').src = e.target.result;
+                } else if (role === 'dpl') {
+                    store.sambutan.dplPhoto = e.target.result;
+                    document.getElementById('adm-dpl-preview').src = e.target.result;
+                } else if (role === 'ketua') {
+                    store.sambutan.ketuaPhoto = e.target.result;
+                    document.getElementById('adm-ketua-preview').src = e.target.result;
+                }
+                showToast('Foto sambutan siap disimpan');
+            };
+            reader.readAsDataURL(file);
+        }
+        function saveSambutan(e) {
+            e.preventDefault();
+            store.sambutan.kadesName = document.getElementById('adm-kades-name').value || store.sambutan.kadesName;
+            store.sambutan.dplName = document.getElementById('adm-dpl-name').value || store.sambutan.dplName;
+            store.sambutan.ketuaName = document.getElementById('adm-ketua-name').value || store.sambutan.ketuaName;
+            saveStore();
+            showToast('Nama & foto sambutan berhasil disimpan');
+        }
+        function showToast(msg) {
+            const el = document.createElement('div');
+            el.className = 'px-4 py-3 rounded-xl bg-gold-400 text-forest-950 text-sm font-bold shadow-xl border border-gold-200';
+            el.textContent = msg;
+            document.getElementById('toast-container').appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        const SAMBUTAN_DETAIL = {
+            kades: { role: 'Kepala Desa Cihaur', text: 'Kami menyambut hangat kehadiran mahasiswa KKN Kelompok 36 Universitas Islam KH. Ruhiat Cipasung di Desa Cihaur. Kehadiran adik-adik mahasiswa diharapkan menjadi ruang kolaborasi yang baik antara perguruan tinggi, pemerintah desa, dan masyarakat. Semoga setiap program yang dilaksanakan dapat menjawab kebutuhan warga, memperkuat semangat gotong royong, serta memberikan manfaat yang nyata dan berkelanjutan bagi Desa Cihaur.' },
+            dpl: { role: 'Dosen Pembimbing Lapangan', text: 'Kuliah Kerja Nyata merupakan ruang aktualisasi ilmu pengetahuan, nilai keislaman, dan pengabdian kepada masyarakat. Jadikan setiap proses sebagai kesempatan untuk belajar, beradaptasi, serta memahami kebutuhan masyarakat secara langsung. Teruslah menjaga adab, membangun komunikasi yang baik, bekerja dengan penuh tanggung jawab, dan menghadirkan program yang tepat guna. Semoga pengabdian ini menjadi pengalaman berharga dan membawa kebermanfaatan.' },
+            ketua: { role: 'Ketua Kelompok 36', text: 'Melalui portal resmi KKN Kelompok 36 Desa Cihaur ini, kami berupaya menghadirkan ruang informasi dan dokumentasi yang terbuka bagi masyarakat serta pihak universitas. Kami percaya bahwa pengabdian bukan sekadar menjalankan program kerja, melainkan membangun kebersamaan, mendengar aspirasi, dan tumbuh bersama masyarakat. Terima kasih kepada pemerintah desa, tokoh masyarakat, dan seluruh warga Desa Cihaur atas dukungan serta kepercayaannya.' }
+        };
+        function openSambutan(role) {
+            const detail = SAMBUTAN_DETAIL[role];
+            if (!detail) return;
+            const name = role === 'kades' ? store.sambutan.kadesName : role === 'dpl' ? store.sambutan.dplName : store.sambutan.ketuaName;
+            const photo = role === 'kades' ? store.sambutan.kadesPhoto : role === 'dpl' ? store.sambutan.dplPhoto : store.sambutan.ketuaPhoto;
+            document.getElementById('sambutan-modal-role').textContent = detail.role;
+            document.getElementById('sambutan-modal-name').textContent = name;
+            document.getElementById('sambutan-modal-text').textContent = detail.text;
+            document.getElementById('sambutan-modal-photo').src = photo;
+            document.getElementById('sambutan-modal-caption').textContent = name;
+            document.getElementById('sambutan-modal-caption-role').textContent = detail.role;
+            document.getElementById('sambutan-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+        function closeSambutan() {
+            document.getElementById('sambutan-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSambutan(); });
+
+        function openLoginModal() { document.getElementById('login-modal').classList.remove('hidden'); }
+        function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+        function openLightbox(src, title) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = title;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
+
+        function renderAllPublic() {
+            document.getElementById('hero-stat-members').textContent = store.members.length + '+';
+            document.getElementById('hero-stat-programs').textContent = store.programs.length + '+';
+            document.getElementById('hero-stat-articles').textContent = store.articles.length;
+            document.getElementById('hero-stat-galleries').textContent = store.galleries.length + '+';
+            document.getElementById('sambutan-kades-name').textContent = store.sambutan.kadesName;
+            document.getElementById('sambutan-kades-img').src = store.sambutan.kadesPhoto;
+            document.getElementById('sambutan-dpl-name').textContent = store.sambutan.dplName;
+            document.getElementById('sambutan-dpl-img').src = store.sambutan.dplPhoto;
+            document.getElementById('sambutan-ketua-name').textContent = store.sambutan.ketuaName;
+            document.getElementById('sambutan-ketua-img').src = store.sambutan.ketuaPhoto;
+            renderPrograms(); renderArticles(); renderGalleries(); renderMembers();
+            document.getElementById('village-profile-content').innerHTML = `
+                <p><strong class="text-gold-300">Sejarah Desa:</strong> ${store.village.sejarah}</p>
+                <p><strong class="text-gold-300">Geografis & Potensi:</strong> ${store.village.potensi}</p>
+                <p><strong class="text-gold-300">Pendidikan & Keagamaan:</strong> ${store.village.fasilitas}</p>`;
+            lucide.createIcons();
+        }
+
+        function renderPrograms() {
+            const cats = ['Semua', 'Pendidikan', 'Keagamaan', 'Sosial dan Kemasyarakatan', 'Ekonomi Kreatif', 'Kesehatan', 'Lingkungan', 'Teknologi dan Digitalisasi'];
+            document.getElementById('program-filters').innerHTML = cats.map(c => `<button onclick="currentProgFilter='${c}'; renderPrograms()" class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${currentProgFilter === c ? 'bg-gold-400 text-forest-950 font-bold' : 'bg-forest-900 border border-gold-400/40 text-gold-200 hover:bg-forest-800'}">${c}</button>`).join('');
+            const list = currentProgFilter === 'Semua' ? store.programs : store.programs.filter(p => p.category === currentProgFilter);
+            document.getElementById('program-grid').innerHTML = list.map(p => `<div class="card-gold-green rounded-2xl p-6"><div class="flex justify-between text-xs mb-3"><span class="font-bold text-gold-400">${p.category}</span><span class="px-2.5 py-0.5 rounded bg-forest-950 border border-gold-400/30 text-gold-200 font-semibold">${p.status}</span></div><h3 class="font-bold text-lg text-gold-100 mb-2">${p.title}</h3><p class="text-sm text-gold-100/75">${p.desc}</p></div>`).join('');
+        }
+
+        function renderArticles() {
+            const q = (document.getElementById('news-search').value || '').toLowerCase();
+            const list = store.articles.filter(a => a.title.toLowerCase().includes(q));
+            document.getElementById('article-grid').innerHTML = list.map(a => `<article class="card-gold-green rounded-2xl overflow-hidden"><img src="${a.img}" class="w-full h-48 object-cover border-b border-gold-400/30"><div class="p-5"><p class="text-xs text-gold-400 font-bold mb-1">${a.category} • ${a.date}</p><h3 class="font-bold text-gold-100 mb-2">${a.title}</h3><p class="text-sm text-gold-100/75 line-clamp-2">${a.summary}</p></div></article>`).join('');
+        }
+
+        function renderGalleries() {
+            const cats = ['Semua', 'Kegiatan harian', 'Program kerja', 'Keagamaan', 'Pendidikan', 'Sosial masyarakat', 'Dokumentasi penutupan'];
+            document.getElementById('gallery-filters').innerHTML = cats.map(c => `<button onclick="currentGalFilter='${c}'; renderGalleries()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${currentGalFilter === c ? 'bg-gold-400 text-forest-950 font-bold' : 'bg-forest-900 border border-gold-400/40 text-gold-200 hover:bg-forest-800'}">${c}</button>`).join('');
+            const list = currentGalFilter === 'Semua' ? store.galleries : store.galleries.filter(g => g.category === currentGalFilter);
+            document.getElementById('gallery-grid').innerHTML = list.map(g => `<button onclick="openLightbox('${g.img}', '${g.title}')" class="rounded-xl overflow-hidden aspect-square relative group border border-gold-400/40"><img src="${g.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform"><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950 p-3 text-left"><p class="text-gold-200 text-xs font-bold">${g.title}</p></div></button>`).join('');
+        }
+
+        function renderMembers() {
+            document.getElementById('member-grid').innerHTML = store.members.map(m => {
+                const avatar = m.photo
+                    ? `<img src="${m.photo}" alt="${m.name}" class="w-20 h-20 rounded-full object-cover border-2 border-gold-400 mx-auto mb-3">`
+                    : `<div class="w-20 h-20 rounded-full bg-forest-950 border-2 border-gold-400 text-gold-300 font-bold text-2xl flex items-center justify-center mx-auto mb-3">${m.name[0]}</div>`;
+                return `<div class="card-gold-green rounded-2xl p-6 text-center">${avatar}<h3 class="font-bold text-gold-100">${m.name}</h3><p class="text-xs font-bold text-gold-400">${m.role}</p><p class="text-xs text-gold-100/75 mt-1">${m.bio}</p></div>`;
+            }).join('');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('login-email').value === 'admin@kkn36cihaur.id' && document.getElementById('login-password').value === 'admin36') {
+                closeLoginModal(); document.getElementById('public-view').classList.add('hidden'); document.getElementById('admin-view').classList.remove('hidden');
+                switchAdminTab('overview'); renderAllAdmin();
+            } else { showToast('Email atau password salah'); }
+        }
+        function logoutAdmin() { document.getElementById('admin-view').classList.add('hidden'); document.getElementById('public-view').classList.remove('hidden'); renderAllPublic(); }
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg bg-gold-400 text-forest-950 font-bold';
+                } else {
+                    btn.className = 'admin-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-gold-200 hover:bg-forest-800';
+                }
+            });
+            if (tab === 'overview') renderAdminChart();
+        }
+        function renderAllAdmin() {
+            document.getElementById('admin-stats-cards').innerHTML = `
+                <div class="card-gold-green p-4 rounded-xl"><p class="text-xs text-gold-300/80">Program</p><p class="text-2xl font-bold text-gold-400">${store.programs.length}</p></div>
+                <div class="card-gold-green p-4 rounded-xl"><p class="text-xs text-gold-300/80">Berita</p><p class="text-2xl font-bold text-gold-400">${store.articles.length}</p></div>
+                <div class="card-gold-green p-4 rounded-xl"><p class="text-xs text-gold-300/80">Galeri</p><p class="text-2xl font-bold text-gold-400">${store.galleries.length}</p></div>
+                <div class="card-gold-green p-4 rounded-xl"><p class="text-xs text-gold-300/80">Anggota</p><p class="text-2xl font-bold text-gold-400">${store.members.length}</p></div>`;
+            document.getElementById('admin-programs-list').innerHTML = store.programs.map(p => `<div class="card-gold-green p-3 rounded-lg flex justify-between text-sm"><span>${p.title} (${p.category})</span><button onclick="deleteItem('programs', ${p.id})" class="text-gold-400 hover:underline font-bold">Hapus</button></div>`).join('');
+            document.getElementById('admin-articles-list').innerHTML = store.articles.map(a => `<div class="card-gold-green p-3 rounded-lg flex justify-between text-sm"><span>${a.title}</span><button onclick="deleteItem('articles', ${a.id})" class="text-gold-400 hover:underline font-bold">Hapus</button></div>`).join('');
+            document.getElementById('admin-galleries-list').innerHTML = store.galleries.map(g => `<div class="card-gold-green p-2 rounded-lg"><img src="${g.img}" class="w-full h-20 object-cover rounded mb-1"><button onclick="deleteItem('galleries', ${g.id})" class="text-gold-400 text-xs font-bold">Hapus</button></div>`).join('');
+            document.getElementById('admin-members-list').innerHTML = store.members.map(m => `<div class="card-gold-green p-3 rounded-lg flex items-center justify-between text-sm"><div class="flex items-center gap-3">${m.photo ? `<img src="${m.photo}" class="w-9 h-9 rounded-full object-cover border border-gold-400">` : `<span class="w-9 h-9 rounded-full bg-forest-950 border border-gold-400 flex items-center justify-center text-xs font-bold text-gold-300">${m.name[0]}</span>`}<span>${m.name} - ${m.role}</span></div><button onclick="deleteItem('members', ${m.id})" class="text-gold-400 hover:underline font-bold">Hapus</button></div>`).join('');
+            document.getElementById('adm-kades-name').value = store.sambutan.kadesName;
+            document.getElementById('adm-kades-preview').src = store.sambutan.kadesPhoto;
+            document.getElementById('adm-dpl-name').value = store.sambutan.dplName;
+            document.getElementById('adm-dpl-preview').src = store.sambutan.dplPhoto;
+            document.getElementById('adm-ketua-name').value = store.sambutan.ketuaName;
+            document.getElementById('adm-ketua-preview').src = store.sambutan.ketuaPhoto;
+            document.getElementById('vil-sejarah').value = store.village.sejarah;
+            document.getElementById('vil-potensi').value = store.village.potensi;
+            document.getElementById('vil-fasilitas').value = store.village.fasilitas;
+            renderAdminChart();
+        }
+        function renderAdminChart() {
+            const ctx = document.getElementById('adminChart').getContext('2d');
+            const counts = {}; store.programs.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
+            if (adminChart) adminChart.destroy();
+            adminChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(counts),
+                    datasets: [{ data: Object.values(counts), backgroundColor: '#dfb944', borderRadius: 6 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#f5e6b3' }, grid: { color: 'rgba(223, 185, 68, 0.1)' } },
+                        y: { ticks: { color: '#f5e6b3' }, grid: { color: 'rgba(223, 185, 68, 0.1)' } }
+                    }
+                }
+            });
+        }
+        function addProgram(e) { e.preventDefault(); store.programs.unshift({ id: Date.now(), title: document.getElementById('prog-title').value, category: document.getElementById('prog-cat').value, status: document.getElementById('prog-status').value, desc: document.getElementById('prog-desc').value }); e.target.reset(); saveStore(); showToast('Program ditambahkan'); }
+        function addArticle(e) { e.preventDefault(); store.articles.unshift({ id: Date.now(), title: document.getElementById('art-title').value, category: document.getElementById('art-cat').value, date: document.getElementById('art-date').value, img: document.getElementById('art-img').value || 'https://placehold.co/600x400/072a1f/f5e6b3?text=Berita', summary: document.getElementById('art-summary').value }); e.target.reset(); saveStore(); showToast('Berita dipublikasikan'); }
+        function addGallery(e) { e.preventDefault(); store.galleries.unshift({ id: Date.now(), title: document.getElementById('gal-title').value, category: document.getElementById('gal-cat').value, img: document.getElementById('gal-img').value || 'https://placehold.co/500x500/072a1f/f5e6b3?text=Foto' }); e.target.reset(); saveStore(); showToast('Foto ditambahkan'); }
+        function addMember(e) {
+            e.preventDefault();
+            store.members.push({ id: Date.now(), name: document.getElementById('mem-name').value, role: document.getElementById('mem-role').value, prodi: document.getElementById('mem-prodi').value, bio: document.getElementById('mem-bio').value, photo: pendingMemberPhoto });
+            pendingMemberPhoto = '';
+            const prev = document.getElementById('mem-photo-preview');
+            prev.src = '';
+            prev.classList.add('hidden');
+            e.target.reset();
+            saveStore();
+            showToast('Anggota ditambahkan');
+        }
+        function saveVillageProfile(e) { e.preventDefault(); store.village = { sejarah: document.getElementById('vil-sejarah').value, potensi: document.getElementById('vil-potensi').value, fasilitas: document.getElementById('vil-fasilitas').value }; saveStore(); showToast('Profil desa disimpan'); }
+        function deleteItem(col, id) { store[col] = store[col].filter(i => i.id !== id); saveStore(); showToast('Data dihapus'); }
+
+        function updateLiveClock() {
+            const now = new Date();
+            const dateEl = document.getElementById('live-date');
+            const clockEl = document.getElementById('live-clock');
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            }
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(/\./g, ':');
+            }
+        }
+
+        window.onload = () => {
+            applyLogos();
+            renderAllPublic();
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+        };
+    </script>
+</body>
+</html>
